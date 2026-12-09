@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "run_id": "tilenic-rebuild-design-20261106",
+  "issue": 24,
+  "phase": "read_only_inventory_and_design",
+  "created_at_utc": "2026-11-06T04:27:30.193319+00:00",
+  "status": "planned_not_executed",
+  "experiment_started": false,
+  "design_document": "docs/tilenic-experiment-redesign-20261106.md",
+  "modules": [
+    {
+      "module": "M0",
+      "frame_attempt_terms": [
+        48
+      ],
+      "frame_attempts": 48,
+      "execution_status": "not_started"
+    },
+    {
+      "module": "M1",
+      "frame_attempt_terms": [
+        3840
+      ],
+      "frame_attempts": 3840,
+      "execution_status": "not_started"
+    },
+    {
+      "module": "M2",
+      "frame_attempt_terms": [
+        1792
+      ],
+      "frame_attempts": 1792,
+      "execution_status": "not_started"
+    },
+    {
+      "module": "M3",
+      "frame_attempt_terms": [
+        1280,
+        320
+      ],
+      "frame_attempts": 1600,
+      "execution_status": "not_started"
+    },
+    {
+      "module": "M4",
+      "frame_attempt_terms": [
+        1860,
+        248
+      ],
+      "frame_attempts": 2108,
+      "execution_status": "not_started"
+    },
+    {
+      "module": "M5",
+      "frame_attempt_terms": [
+        512
+      ],
+      "frame_attempts": 512,
+      "execution_status": "not_started"
+    },
+    {
+      "module": "M6",
+      "frame_attempt_terms": [
+        768
+      ],
+      "frame_attempts": 768,
+      "execution_status": "not_started"
+    }
+  ],
+  "total_frame_attempts": 10668,
+  "core_frame_attempts": 3888,
+  "core_order": [
+    "M0",
+    "M1"
+  ],
+  "remaining_order": [
+    "M3",
+    "M4",
+    "M5"
+  ],
+  "independent_primary_sources": {
+    "fire": {
+      "positive": 32,
+      "negative": 32
+    },
+    "collision": {
+      "positive": 31,
+      "negative": 31,
+      "distinct_trajectories": 62
+    }
+  },
+  "native_trials_planned": 24,
+  "native_seconds_per_trial": 5,
+  "wire_bits_per_frame_v1_ipv4": 1773568,
+  "full_frame_serialization_seconds": {
+    "50000": 35.47136,
+    "100000": 17.73568,
+    "500000": 3.547136,
+    "2000000": 0.886784,
+    "10000000": 0.1773568
+  },
+  "estimated_running_hours": [
+    15,
+    30
+  ],
+  "estimate_includes_hours_for_verification": 3,
+  "development_person_days": [
+    2,
+    5
+  ],
+  "global_runtime_budget_hours": 84,
+  "per_frame_horizon_seconds": 60,
+  "pathological_cap_hours_at_66s_per_frame": 533.8666666666667,
+  "do_not_stop_on_significance": true,
+  "models_verified_against_local_bytes": [
+    "results/issue-24/artifacts/model-selection-20261021/bnn-s2419.bin",
+    "results/issue-24/artifacts/model-selection-20261021/depthwise_int8-s2419.bin",
+    "results/issue-24/artifacts/model-selection-20261021/fp32-s2419.bin",
+    "results/issue-24/artifacts/model-selection-20261021/int8-s2419.bin",
+    "results/issue-24/artifacts/model-selection-20261021/teacher.pt",
+    "results/issue-24/artifacts/obstacle-model-selection-20261021/bnn-s2420.bin",
+    "results/issue-24/artifacts/obstacle-model-selection-20261021/teacher.pt",
+    "results/issue-24/artifacts/obstacle-receiver-repair-20261023/anytime-s2420.pt",
+    "results/issue-24/artifacts/weak-link-alignment-20261023/fp32-s2419.bin",
+    "results/issue-24/artifacts/weak-link-alignment-20261023/int8-s2419.bin",
+    "results/issue-24/artifacts/weak-link-alignment-20261023/bnn-s2420.bin",
+    "results/issue-24/artifacts/weak-link-alignment-20261023/depthwise_int8-s2420.bin"
+  ],
+  "deployed_to_dpu": false,
+  "paper_results_updated": false,
+  "gpu_training_started": false,
+  "collision_main_families": {
+    "fp32": {
+      "path": "results/issue-24/artifacts/obstacle-model-selection-20261021/fp32-s2421.bin",
+      "bytes": 7084,
+      "sha256": "15579b23cec4e169894d54ad0f471e9ffc3a3f1cd907f4f53c674ed77f25daed",
+      "selection_source": "results/issue-24/artifacts/obstacle-model-selection-20261021/physical-freeze.json"
+    },
+    "int8": {
+      "path": "results/issue-24/artifacts/obstacle-model-selection-20261021/int8-s2421.bin",
+      "bytes": 2140,
+      "sha256": "fea465948c290cb237fcfd6ffd16faa5be69922b7f9f262fa2bb9b567fd737e1",
+      "selection_source": "results/issue-24/artifacts/obstacle-model-selection-20261021/physical-freeze.json"
+    },
+    "bnn": {
+      "path": "results/issue-24/artifacts/obstacle-model-selection-20261021/bnn-s2420.bin",
+      "bytes": 5584,
+      "sha256": "a3fe2807caa1445b6d40f6bcb66f89e5f167a0ca62efaf0ca62d0963d5fbdd2f",
+      "selection_source": "results/issue-24/artifacts/obstacle-model-selection-20261021/physical-freeze.json"
+    },
+    "depthwise_int8": {
+      "path": "results/issue-24/artifacts/obstacle-model-selection-20261021/depthwise_int8-s2421.bin",
+      "bytes": 1835,
+      "sha256": "567231d246c3137b2e4ef3acc03cc40282221323cfee32c1f4f9b14079bc437e",
+      "selection_source": "results/issue-24/artifacts/obstacle-model-selection-20261021/physical-freeze.json"
+    }
+  },
+  "revision_reason": "Explicit user correction: original M4 references; no redundant physical seed/phase products"
+}

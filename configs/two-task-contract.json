@@ -1,0 +1,36 @@
+{
+  "version": "tilenic-task-contract-v1",
+  "purpose": "One evidence-priority method; fire primary, collision-risk transfer",
+  "operation": "audit existing artifacts; no training, inference or physical transmission",
+  "shared": {
+    "scorer_input": "16x16 RGB tile plus normalized two-dimensional position",
+    "scorer_output": "scalar priority; native stable descending order",
+    "canvas": [256, 256],
+    "tile": [16, 16, 3],
+    "receiver_interface": "target_probability(black_filled_rgb, received_tile_bitmap)",
+    "stop": "first completed positive inference strictly above threshold",
+    "threshold": 0.8,
+    "families": ["fp32", "int8", "bnn", "depthwise_int8"],
+    "seeds": [2419, 2420, 2421],
+    "supervision": "signed correct-label CE decrease after one raw tile insertion",
+    "mask_densities": [0.0625, 0.125, 0.25, 0.5, 0.75],
+    "contexts_per_image": 2,
+    "candidates_per_context": 16,
+    "target_transform": "asinh(gain / max(training_gain_std, 1e-6))",
+    "loss": "smooth_l1",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "epochs": 20,
+    "batch": 512,
+    "checkpoint_selection": "minimum validation surrogate loss, earliest epoch tie",
+    "representative_selection": "minimum validation surrogate loss within family, smallest seed tie",
+    "evaluation": "all prefixes 1..256; strict threshold; misses count as257; full probabilities common within task"
+  },
+  "tasks": [
+    {"name": "fire", "run": "model-selection-20261021", "receiver_file": "teacher.pt", "receiver_input": "RGB; bitmap used by accumulation", "role": "primary system study", "test_status": "historical exposed source-group panel"},
+    {"name": "collision", "run": "weak-link-alignment-20261023", "receiver_file": "receiver.pt", "receiver_input": "RGB and explicit arrival-mask adapter", "role": "same-recipe receiver-aligned transfer audit", "test_status": "previously exposed trajectory regression", "physical_reference_run": "obstacle-physical-20261023", "physical_scorer_training_run": "obstacle-model-selection-20261021"}
+  ],
+  "task_dependent": ["dataset and group split", "label semantics", "receiver architecture and weights", "scorer weights and training-only normalization", "declared decision deadline and risk budget"],
+  "boundaries": ["common recipe is not common weights", "training surrogate is not first-alarm optimality", "no re-selection on inspected test prefixes", "frame collection precedes windowed execution", "collision warning is not demonstrated closed-loop navigation"]
+}
